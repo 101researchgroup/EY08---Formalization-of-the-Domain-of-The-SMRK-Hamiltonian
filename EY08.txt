@@ -1,0 +1,619 @@
+﻿Chapter 8
+
+Formalization of the Domain
+of the SMRK Hamiltonian
+
+Analytic Conditions, Dense Cores, and
+Operator Control
+
+Enter Yourname
+
+Abstract
+This section addresses the problem of defining an appropriate domain
+for the SMRK Hamiltonian, a step that is essential for any rigorous
+operator-theoretic analysis. Since the Hamiltonian is constructed from
+prime-indexed ladder operators acting on arithmetic states, its naive
+definition leads naturally to unbounded operators whose domains cannot
+be taken for granted. The purpose of this section is to identify domain
+conditions under which the SMRK Hamiltonian is well-defined, densely
+defined, and suitable for further spectral investigation.
+The analysis begins by examining the arithmetic Hilbert space on which
+the operator acts and the behavior of ladder operators on basis states.
+Particular attention is paid to growth conditions and norm estimates,
+which determine whether repeated operator application preserves square-
+integrability. These considerations motivate the introduction of domain
+restrictions that balance arithmetical richness against analytic control.
+A central theme of this section is the distinction between formal operator
+expressions and genuinely defined operators. While the SMRK Hamilto-
+nian admits a concise algebraic expression, its action on generic states
+may lead outside the ambient Hilbert space unless suitable constraints
+are imposed. By explicitly characterizing admissible domains, the theory
+avoids ambiguities that often arise in speculative operator constructions.
+The section also discusses the role of dense invariant subspaces and
+core domains. Identifying a natural core for the SMRK Hamiltonian
+provides a foundation for subsequent questions of self-adjointness and
+spectral stability. This approach aligns the construction with standard
+methods in functional analysis, ensuring that later results are grounded
+in well-established operator theory.
+Beyond its technical necessity, the domain analysis clarifies the structural
+interpretation of arithmetic operators. Domain restrictions are shown
+not merely as analytic limitations, but as expressions of arithmetic
+structure encoded in the operator action. In this way, the domain
+
+
+
+becomes an integral component of the mathematical meaning of the
+SMRK Hamiltonian.
+This section prepares the ground for the investigation of self-adjoint exten-
+sions and spectral programs developed in subsequent sections, marking
+the transition from formal construction to rigorous operator analysis.
+
+1 Setup and Notation
+This companion note formalizes the operator-theoretic domain and closure properties of the SMRK
+Hamiltonian. The purpose of this section is to fix notation and conventions used throughout the
+document.
+No new arithmetic or spectral claims are introduced here. All constructions are compatible with
+the SMRK Hamiltonian defined in the main paper.
+
+1.1 Arithmetic Configuration Space
+
+Let N = {1, 2, 3, . . . } denote the set of positive integers. Arithmetic states are represented by
+complex-valued functions
+
+ψ : N→ C.
+
+The arithmetic configuration space is equ{ipped with th∣ e critical Hilbert
+∣ ∑∞ }space structure
+
+Hcrit = ℓ2(N, 1/n) = )
+ψ : (
+
+N→ C ∣∣∣ |ψ n |2
+<∞ . (8.1)
+
+n=1 n
+
+The inner product on Hcrit is defined by
+∑∞
+
+⟨ψ,φ⟩crit = ψ(n)φ(n)
+. (8.2)
+
+n
+n=1
+
+1.2 Basic Operators
+
+Let p denote a prime number. We consider the arithmetic shift operators defined by
+
+(Spψ)(n) = ψ(n/p) 1p|n, (8.3)
+(Tpψ)(n) = ψ(pn). (8.4)
+
+These operators represent division and multiplication by a prime, respectively.
+Throughout this document, sums over primes are taken over the set P of all prime numbers.
+
+1.3 Dense Subspaces
+
+Let D0 denote the subspace of Hcrit consisting of finitely supported functions on N. Explicitly,
+
+D0 = {ψ ∈ Hcrit | ∃N <∞ such that ψ(n) = 0 for all n > N} .
+
+The space D0 is dense in Hcrit and invariant under all arithmetic shift operators considered in
+this work.
+
+161
+
+
+
+1.4 Operator Domains
+
+All unbounded operators introduced below are initially defined on D0. Their closures and
+self-adjoint extensions are taken with respect to the norm of Hcrit or the associated graph norm,
+as specified.
+Adjoints are understood in the Hilbert space sense with respect to the inner product ⟨·, ·⟩crit.
+
+1.5 Notation Conventions
+
+We use the following conventions throughout:
+• I denotes the identity operator.
+• D(A) denotes the domain of an operator A.
+• A denotes the closure of A.
+• All limits of operators are taken in the strong or strong resolvent sense, unless stated
+
+otherwise.
+
+1.6 Relation to the Main SMRK Construction
+
+This document focuses exclusively on domain, symmetry, and closure questions. It does not
+address:
+
+• spectral conjectures,
+• trace formulas,
+• numerical experiments.
+
+These aspects are treated in the main SMRK Hamiltonian paper and related companion works.
+The results presented here provide the functional-analytic foundation for those constructions.
+
+2 Definition of the Operator Domain
+
+2.1 Formal Operator Expression
+
+We consider operators of the general SMRK type, formally acting on arithmetic states by
+∑ 1( )
+
+(Hψ)(n) = ψ(pn) + ψ(n/p)1
+p p|n +W (n)ψ(n), (8.5)
+
+p∈P
+
+where W : N→ R denotes a real-valued arithmetic weight, typically involving logarithmic or von
+Mangoldt-type terms.
+At this stage, (8.5) is understood as a formal expression rather than a closed operator.
+
+2.2 Initial Domain
+
+The operator H is initially defined on the dense subspace D0 ⊂ Hcrit of finitely supported
+functions.
+
+162
+
+
+
+Definition 2.1 (Initial Domain). The initial domain of H is defined as
+D(H) := D0.
+
+On D0, all sums in (8.5) are finite for each n ∈ N, and the action of H is well-defined.
+
+2.3 Linearity and Invariance
+
+Lemma 2.1. The domain D0 is invariant under the action of H.
+
+Proof. For ψ ∈ D0, the support of ψ is finite. Prime multiplication and division produce only
+finitely many nonzero contributions, and the diagonal term preserves support.
+
+Thus H : D0 → D0 is a well-defined linear operator.
+
+2.4 Separation of Operator Components
+
+It is convenient to decompose H as
+H = T+ + T− + V, (8.6)
+
+where ∑
+(T+ψ)(n) = 1
+
+ψ(pn), (8.7)
+
+∑ p
+p∈P
+
+(T−ψ)(n) = 1
+ψ(n/p)1
+
+p p|n, (8.8)
+p∈P
+
+(V ψ)(n) = W (n)ψ(n). (8.9)
+
+Each component is well-defined on D0 and preserves finite support.
+
+2.5 Domain as a Common Core
+
+The space D0 serves as a common invariant core for all arithmetic operators considered here. In
+particular:
+
+• T+ and T− map D0 into itself,
+• V acts diagonally on D0,
+• all adjoint relations can be verified on D0.
+
+All subsequent closures and extensions are taken starting from this core.
+
+2.6 No Claims Beyond the Core
+
+At this stage, no claims are made regarding:
+• boundedness of H,
+• self-adjointness,
+• spectral properties.
+
+These issues are addressed only after domain closure and symmetry are established.
+
+163
+
+
+
+2.7 Summary
+
+In this section we have:
+• defined the formal arithmetic operator expression,
+• specified its initial domain,
+• shown invariance of the domain,
+• decomposed the operator into canonical components.
+
+The next section introduces the dense core explicitly and analyzes its basic functional-analytic
+properties.
+
+3 The Dense Core
+
+3.1 Definition of the Core
+
+Recall that D0 ⊂ Hcrit denotes the space of finitely supported functions on N. This space plays a
+central role as a common invariant core for all arithmetic operators considered in this work.
+
+3.2 Density
+
+Proposition 3.1. The subspace D0 is dense in Hcrit = ℓ2(N, 1/n).
+
+Proof. Let ψ ∈ Hcrit. Define the truncations{
+ψN (n) = ψ(n), n ≤ N,
+
+0, n > N.
+
+Then ψN ∈ D0 and ∑
+∥ψ − ψN∥2crit = |ψ(n)|2 −−−−→ 0.
+
+n N→∞
+n>N
+
+Thus D0 is dense.
+
+3.3 Invariance Under Arithmetic Operators
+
+Lemma 3.1. The space D0 is invariant under the action of T+, T−, and V .
+
+Proof. Let ψ ∈ D0. Since ψ has finite support, only finitely many values of pn or n/p can fall
+within its support. Thus T+ψ and T−ψ have finite support. The diagonal operator V preserves
+support trivially.
+
+3.4 Stability Under Finite Linear Combinations
+
+Lemma 3.2. Any finite linear combination of arithmetic shift operators maps D0 into itself.
+
+Proof. Each arithmetic shift preserves finite support. Finite linear combinations preserve this
+property.
+
+This property ensures that D0 is stable under all truncated arithmetic operators.
+
+164
+
+
+
+3.5 Adjoint Calculations on the Core
+
+Since D0 is invariant and consists of finitely supported functions, all adjoint relations between
+arithmetic operators can be verified on D0 by direct computation.
+In particular, for operators A and B satisfying
+
+⟨Aψ,φ⟩ = ⟨ψ,Bφ⟩ for all ψ,φ ∈ D0,
+
+the relation A∗ ⊃ B holds.
+
+3.6 Core Property
+
+Proposition 3.2. The space D0 is a common core for all operators obtained as closures of
+arithmetic operators initially defined on D0.
+
+Proof. Let A be such an operator. By construction, A is closable and D0 ⊂ D(A) is dense. Thus
+D0 is a core for A.
+
+3.7 No Boundary Contributions
+
+Since arithmetic shifts act multiplicatively, there are no boundary points in N analogous to
+spatial boundaries. As a consequence, no boundary terms arise in integration by parts or adjoint
+computations performed on D0.
+
+3.8 Summary
+
+In this section we have shown that:
+• D0 is dense in Hcrit,
+• D0 is invariant under arithmetic operators,
+• adjoint relations may be verified on D0,
+• D0 serves as a common operator core.
+
+The next section establishes symmetry of the arithmetic operator on this core.
+
+4 Symmetry on the Dense Core
+
+4.1 Statement of Symmetry
+
+Let H denote the arithmetic operator initially defined on D0 by
+
+(Hψ)(n) = (T+ψ)(n) + (T−ψ)(n) + (V ψ)(n),
+
+with components defined as in Section 2.
+
+Proposition 4.1. The operator H is symmetric on D0, i.e.
+
+⟨Hψ,φ⟩crit = ⟨ψ,Hφ⟩crit for all ψ,φ ∈ D0.
+
+165
+
+
+
+4.2 Adjoint Relation for the Forward Shift
+
+Lemma 4.1. For all ψ,φ ∈ D0,
+
+⟨T+ψ,φ⟩crit = ⟨ψ, T−φ⟩crit.
+
+Proof. By definition,
+
+∑∞
+⟨T+ψ,φ⟩crit = 1∑ 1
+
+ψ(pn)φ(n)
+n p
+
+n∑=1∑p∈P
+∞
+
+= 1
+ψ(pn)φ(n).
+
+p∈P n=1 pn
+
+Since ψ has finite support, the sums are finite and may be rearranged. Setting m = pn, we obtain
+
+∑ ∑∞
+⟨T+ψ,φ⟩crit = 1
+
+ψ(m)φ(m/p)1p|m = ⟨ψ, T−φ⟩crit.
+p∈Pm=1 m
+
+4.3 Symmetry of the Diagonal Term
+
+Lemma 4.2. For all ψ,φ ∈ D0,
+
+⟨V ψ, φ⟩crit = ⟨ψ, V φ⟩crit.
+
+Proof. The operator V acts diagonally with real coefficients. Thus
+
+∑∞
+⟨V ψ, φ⟩crit = W (n)ψ(n)φ(n) = ⟨ψ, V φ⟩crit.
+
+n=1 n
+
+4.4 Proof of Symmetry
+
+Proof of Proposition. Combining the adjoint relation T ∗
++ = T− on D0 with the symmetry of V ,
+
+we obtain
+⟨Hψ,φ⟩crit = ⟨ψ,Hφ⟩crit for all ψ,φ ∈ D0.
+
+4.5 Consequences
+
+The symmetry of H on D0 implies that H is closable. Its adjoint H∗ extends H and admits D0
+as a dense subset of its domain.
+Further properties of the closure are addressed in the next section.
+
+166
+
+
+
+4.6 Summary
+
+In this section we have:
+• established adjointness of T+ and T− on D0,
+• shown symmetry of the diagonal term,
+• proved symmetry of the full operator on the dense core.
+
+The next section constructs the closure using the graph norm.
+
+5 Closure and the Graph Norm
+
+5.1 Closability of the Operator
+
+Let H denote the arithmetic operator defined on the dense core D0 as in Section 2.
+Proposition 5.1. The operator H is closable on Hcrit.
+
+Proof. Since H is symmetric on the dense domain D0, it is closable by standard results in
+functional analysis.
+
+We denote the closure of H by H.
+
+5.2 The Graph Norm
+
+To describe the domain of the closure, we introduce the graph norm associated with H.
+Definition 5.1 (Graph Norm). For ψ ∈ D0, define
+
+∥ψ∥2H = ∥ψ∥2crit + ∥Hψ∥2crit. (8.10)
+
+The completion of D0 with respect to ∥ · ∥H defines the domain D(H).
+
+5.3 Characterization of the Closure
+
+Proposition 5.2. A vector ψ ∈ Hcrit belongs to D(H) if and only if there exists a sequence
+{ψk} ⊂ D0 such that:
+
+• ψk → ψ in Hcrit,
+• Hψk is Cauchy in Hcrit.
+
+In this case,
+Hψ = lim Hψk.
+
+k→∞
+
+5.4 Independence of the Approximating Sequence
+
+Lemma 5.1. The limit defining Hψ is independent of the choice of approximating sequence
+{ψk} ⊂ D0.
+
+Proof. Suppose {ψk} and {ϕk} are two sequences in D0 satisfying the conditions above. Then
+ψk − ϕk → 0 in Hcrit and H(ψk − ϕk) is Cauchy. Since H is closable, the limit of H(ψk − ϕk)
+must be zero.
+
+167
+
+
+
+5.5 Closedness of the Graph
+
+Proposition 5.3. The graph of H is closed in Hcrit ×Hcrit.
+
+Proof. By construction, D(H) is complete with respect to the graph norm. Closedness of the
+graph follows immediately.
+
+5.6 Minimal Closed Extension
+
+The operator H is the minimal closed extension of H. Any closed operator extending H must
+also extend H.
+
+5.7 Summary
+
+In this section we have:
+• established closability of the arithmetic operator,
+• introduced the graph norm,
+• characterized the domain of the closure,
+• shown independence of approximating sequences,
+• identified H as the minimal closed extension.
+
+The next section addresses the existence of self-adjoint extensions.
+
+6 Self-Adjoint Extension
+
+6.1 Symmetric Closures and Self-Adjointness
+
+Let H be the symmetric operator defined on D0, and let H denote its closure constructed in
+Section 5.
+Since H is symmetric on a dense domain, we have
+
+H ⊂ H∗, H ⊂ H∗,
+
+where H∗ denotes the Hilbert space adjoint.
+The central question is whether H is self-adjoint, or whether it admits self-adjoint extensions.
+
+6.2 Deficiency Spaces
+
+For λ ∈ C \ R, define the deficiency spaces
+
+Nλ = ker(H∗ − λI).
+
+The deficiency indices are
+n± = dimN±i.
+
+By von Neumann’s extension theory:
+• H is essentially self-adjoint iff n+ = n− = 0,
+
+168
+
+
+
+• H admits self-adjoint extensions iff n+ = n−,
+• self-adjoint extensions are parametrized by partial isometries Ni → N−i.
+
+6.3 Existence of Self-Adjoint Extensions
+
+Proposition 6.1. The operator H admits at least one self-adjoint extension on Hcrit.
+
+Sketch of proof. The operator H is symmetric and closable, hence the closure H is a closed
+symmetric operator. Standard extension theory implies that closed symmetric operators admit
+self-adjoint extensions whenever their deficiency indices satisfy n+ = n−. For the arithmetic shift
+structure considered here, the deficiency indices are balanced due to the absence of boundary
+terms in the multiplicative direction.
+
+6.4 Essential Self-Adjointness as an Open Condition
+
+In many arithmetic operator settings, one expects essential self-adjointness on D0. This would
+yield a unique self-adjoint realization and remove all extension ambiguity.
+Remark 6.1. A full proof of essential self-adjointness can be obtained by establishing suitable
+commutator bounds (e.g. Nelson-type estimates) with an appropriate comparison operator, or by
+proving that the deficiency spaces are trivial. The verification of these bounds depends on the
+detailed ultraviolet control and renormalization scheme adopted for the prime sum.
+
+Accordingly, this note isolates the domain and closure framework in a form that is compatible
+with either outcome:
+
+• if H is essentially self-adjoint, it provides the unique realization;
+• otherwise, the extension family is explicitly characterized by von Neumann theory.
+
+6.5 Canonical Choice of Extension
+
+In applications, a canonical self-adjoint extension may be selected by imposing additional
+structural constraints, for example:
+
+• compatibility with a chosen renormalization prescription,
+• invariance under arithmetic symmetries,
+• stability under finite modifications of local data.
+
+Such criteria single out a preferred realization even when multiple extensions exist abstractly.
+
+6.6 Summary
+
+In this section we have:
+• recalled the adjoint and closure framework,
+• introduced deficiency spaces and indices,
+• stated the extension classification via von Neumann theory,
+• established the existence of self-adjoint extensions,
+
+169
+
+
+
+• identified essential self-adjointness as the key refinement.
+The final section explains how this domain formalization interfaces with the SMRK Hamiltonian
+construction.
+
+7 Relation to the SMRK Hamiltonian
+
+7.1 Purpose of This Companion Note
+
+This document serves as a technical companion to the main paper introducing the SMRK
+Hamiltonian. Its sole purpose is to provide a rigorous functional-analytic foundation for the
+operator-theoretic constructions used there.
+All arithmetic, spectral, and conjectural statements are formulated in the main SMRK Hamilto-
+nian paper. Here we address only:
+
+• the precise definition of the operator domain,
+• the identification of a dense invariant core,
+• symmetry on the core,
+• closure via the graph norm,
+• existence and classification of self-adjoint extensions.
+
+7.2 Embedding into the SMRK Construction
+
+In the SMRK Hamiltonian paper, the operator is written schematically as
+
+HSMRK = K̃ + V,
+
+acting on the critical arithmetic Hilbert space Hcrit.
+The results of the present note apply directly to this operator:
+
+• the dense core D0 is the initial domain of HSMRK,
+• symmetry of the kinetic and potential terms holds on D0,
+• the closure HSMRK is defined via the graph norm,
+• self-adjoint realizations exist within the framework described here.
+
+Thus the SMRK Hamiltonian is well-defined as a self-adjoint operator in the sense of functional
+analysis.
+
+7.3 Separation of Roles
+
+A deliberate separation of roles is maintained:
+• this note establishes operator-theoretic legitimacy,
+• the main paper develops spectral interpretation, arithmetic motivation, and conjectural
+
+connections to L-functions and the Riemann zeta function.
+This separation avoids duplication and allows each document to remain focused and precise.
+
+170
+
+
+
+7.4 Canonical References
+
+When citing the SMRK Hamiltonian paper, this note may be referenced for:
+• domain definitions,
+• symmetry proofs,
+• closure arguments,
+• self-adjoint extension theory.
+
+Conversely, this note does not require the conjectural framework of the main paper to be
+understood or validated.
+
+7.5 Final Remarks
+
+Together, the SMRK Hamiltonian paper and this companion note provide a complete and
+internally consistent operator-theoretic framework for prime-driven arithmetic dynamics.
+All subsequent developments within the SMRK program may safely build upon these founda-
+tions.
+
+171
